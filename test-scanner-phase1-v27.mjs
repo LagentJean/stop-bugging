@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const js = fs.readFileSync('smart-scanner.js','utf8');
+const html = fs.readFileSync('index.html','utf8');
+assert.match(js, /macroflow-personal-meals-v27/);
+assert.match(js, /function savePersonalMeal/);
+assert.match(js, /function usePersonalMeal/);
+assert.match(js, /function mealConfidence/);
+assert.match(js, /function renderPersonalShortcuts/);
+assert.match(html, /smartSaveRecipeBtn/);
+assert.match(html, /smartSaveHabitBtn/);
+assert.match(html, /smartConfidenceSummary/);
+assert.match(html, /const BACKUP_VERSION = 4/);
+assert.match(html, /personalMeals/);
+assert.match(html, /validPersonalMealsBackup/);
+console.log('Phase 1 scanner v27 OK · repas habituels · recettes · fiabilité · sauvegarde');

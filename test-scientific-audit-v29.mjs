@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const source = fs.readFileSync('training.js','utf8');
+assert.match(source, /ACSM-2026-Training-v6/);
+assert.match(source, /Une priorité ne doit jamais effacer les contraintes de récupération/);
+assert.match(source, /const maximumBoosts = recoveryLimited \? 1 : 2/);
+assert.match(source, /profile\.priorities\.includes\(muscle\) \? 1 : 2/);
+assert.match(source, /targetRir: youth \|\| profile\.level === 'beginner' \|\| profile\.startingConservative \? 3 : 2/);
+assert.match(source, /const restSeconds = strengthMain \? 180 : item\.compound \? 150 : 90/);
+assert.match(source, /topReached && controlled/);
+assert.match(source, /RIR requis avant de progresser/);
+assert.match(source, /Pas de progression après une douleur/);
+new vm.Script(source);
+console.log('✓ Audit scientifique v29 : garde-fous et syntaxe validés');

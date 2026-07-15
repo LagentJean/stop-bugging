@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const scanner = fs.readFileSync(new URL('./smart-scanner.js', import.meta.url), 'utf8');
+const html = fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+const css = fs.readFileSync(new URL('./scanner-v16.css', import.meta.url), 'utf8');
+assert.match(scanner, /macroflow-scanner-references/);
+assert.match(scanner, /function applyVerifiedEstimate/);
+assert.match(scanner, /entry\.ratio >= 0\.45 && entry\.ratio <= 2\.2/);
+assert.match(scanner, /Vérifier cette portion pesée/);
+assert.match(scanner, /source: 'weighed-by-user'/);
+assert.match(html, /scannerReferences/);
+assert.match(html, /validScannerReferenceBackup/);
+assert.match(html, /MacroFlow-PWA-v35-Experience/);
+assert.match(css, /smart-confidence\.verified/);
+console.log('Scanner personnel vérifié v26 OK');

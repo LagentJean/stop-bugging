@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync('index.html','utf8');
+const css=fs.readFileSync('phase4-v31.css','utf8');
+const js=fs.readFileSync('phase4-v31.js','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+assert.match(html,/phase4-v31\.css\?v=34/);
+assert.match(html,/phase4-v31\.js\?v=34/);
+assert.match(css,/macro-orbit-card/);
+assert.match(css,/phase4-welcome/);
+assert.match(css,/prefers-reduced-motion/);
+assert.match(js,/MacroFlowPhase4/);
+assert.match(js,/macroflow:home-rendered/);
+assert.match(js,/celebrate/);
+assert.match(sw,/phase4-v31\.css/);
+assert.match(sw,/phase4-v31\.js/);
+assert.match(sw,/macroflow-experience-v35/);
+console.log('✓ Phase 4 v31 immersive UX assets and offline cache are wired correctly.');
